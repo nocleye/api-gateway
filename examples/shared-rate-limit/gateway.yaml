@@ -1,0 +1,37 @@
+ApiVersion: v1Beta
+
+# where the counters live
+ExternalDependencies:
+  shared-redis:
+    Type: Database
+    SubType: RedisLike
+    Addresses: ["redis:6379"]
+    FailMode: closed   # Redis down -> requests are refused (default)
+
+Rules:
+  # who is counted: here the caller's IP
+  ClientIDRules:
+    by-ip:
+      Modes: [IP]
+
+  UsageControlRules:
+    # 5 requests per minute for each caller, counted in Redis
+    shared-limit:
+      RequestCount: 5
+      WindowTime: 1m
+      State: Database
+      TargetDatabase: shared-redis
+
+GlobalConfig:
+  ClientIDRule: by-ip
+
+ServerConfigs:
+  hello-app:
+    URL: "http://app:8000"
+
+ServerRoutes:
+  api:
+    TargetServer: hello-app
+    MatchOptions:
+      PathPattern: /api
+    UsageControlRules: [shared-limit]

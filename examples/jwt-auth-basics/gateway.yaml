@@ -1,0 +1,37 @@
+ApiVersion: v1Beta
+
+AuthMethods:
+  demo-jwt:
+    Mode: Bearer                 # token read from "Authorization: Bearer <token>"
+    SigningMethod: HS256         # shared secret
+    KeyRef: "file:hs256.key"     # /etc/nocleye-beta/gateway/auths/hs256.key
+    IdClaimName: sub             # the caller is the "sub" claim
+    RemoveCredentialHeader: true # the backend never sees the token
+    ForwardClaims:
+      plan: Plan                 # "plan" claim -> X-Nocleye-Claim-Plan
+
+ServerConfigs:
+  hello-app:
+    URL: "http://app:8000"
+  token-service:
+    URL: "http://token-service:8000"
+
+ServerRoutes:
+  # the login service that issues tokens: public, callers need it to get one
+  login:
+    TargetServer: token-service
+    MatchOptions:
+      PathPattern: /token
+
+  # no AuthMethod: anyone can call it
+  public:
+    TargetServer: hello-app
+    MatchOptions:
+      PathPattern: /public
+
+  # a valid token is required
+  private:
+    TargetServer: hello-app
+    MatchOptions:
+      PathPattern: /private
+    AuthMethod: demo-jwt

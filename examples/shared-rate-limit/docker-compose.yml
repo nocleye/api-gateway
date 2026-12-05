@@ -1,0 +1,41 @@
+services:
+  # Two gateway instances with the same config, like two replicas behind a load balancer.
+  gateway-a:
+    image: nocleye/api-gateway:v0.7.0-beta
+    ports:
+      - "8080:8080"
+    environment:
+      GATEWAY_CONFIG_PATH: gateway.yaml
+    volumes:
+      - ./gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro
+    depends_on:
+      app:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  gateway-b:
+    image: nocleye/api-gateway:v0.7.0-beta
+    ports:
+      - "8081:8080"
+    environment:
+      GATEWAY_CONFIG_PATH: gateway.yaml
+    volumes:
+      - ./gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro
+    depends_on:
+      app:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  # No published port: only the gateways use it.
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 10
+
+  # No published port: the only way to reach it is through the gateways.
+  app:
+    build: ../apps/echo
