@@ -46,7 +46,7 @@ The [Getting started guide](https://nocleye.com/docs/getting-started/) has a min
 
 ## Beta
 
-The gateway is walking in direction of a stable release soon. Until then:
+With release v0.7.0-beta, every feature we planned for the beta has shipped. From here until the stable release, we focus on review and bug fixes.
 
 ## Get it
 
