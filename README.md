@@ -24,9 +24,10 @@ A self-hosted API gateway that sits in front of your backend services. One YAML 
 
 - **Servers and routes:** map public paths to backends, rewrite paths, reach HTTPS backends with your own CA. Proxies gRPC and WebSocket next to REST.
 - **Header rules:** choose what is forwarded, removed or added.
-- **Client identification:** identify callers by IP, bearer token, API key query parameter, custom header or custom query string.
+- **Client identification:** identify callers by IP, bearer token, API key, custom header, custom query string or cookie.
 - **Usage control:** rate limits per global, server or route scope, stackable, with burst control and an optional Redis-compatible shared store.
-- **Authentication:** validate signed JWTs, OAuth2 tokens (JWKS or introspection) and encrypted JWE tokens, and require scopes, before a request reaches your backend.
+- **Authentication:** validate signed JWTs, OAuth2 tokens (JWKS or introspection) and encrypted JWE tokens, from a header or a cookie, and require scopes, before a request reaches your backend.
+- **Browser security and sessions:** CORS answered by the gateway, CSRF protection on by default, and browser sessions issued and checked by the gateway.
 - **Config check:** `nocleye check` validates your config and lists every error and warning before anything runs.
 - **Observability:** JSON access log, Prometheus metrics, health probes, and a support server with a live config API.
 
@@ -35,27 +36,21 @@ Everything is defined once and bound by name, so the same rule can be reused any
 ### Quick start
 
 ```bash
-docker pull nocleye/api-gateway:v0.6.0-beta
+docker pull nocleye/api-gateway:v0.7.0-beta
 # write gateway.yaml, then:
 docker run --rm -v "$PWD/gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro" \
-  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.6.0-beta check
+  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.7.0-beta check
 ```
 
 The [Getting started guide](https://nocleye.com/docs/getting-started/) has a minimal config and the run command.
 
 ## Beta
 
-The gateway is under heavy change and we are aiming for a stable release in a few months. Until then:
-
-1. We deliver in this order: **Security -> Ergonomics -> New Features -> Then performance.**
-2. Backwards compatibility is not a goal yet, and docs are not versioned.
-3. Supported platforms: **Linux and macOS.** Windows is not planned for now.
-4. Docs are in English, with Brazilian Portuguese as time allows. The docs repository becomes public with the first stable release, so more languages can be added.
-
+The gateway is walking in direction of a stable release soon. Until then:
 
 ## Get it
 
-Latest: **v0.6.0-beta** (2026-11-22)
+Latest: **v0.7.0-beta** (2026-12-05)
 
 | | |
 |---|---|
@@ -65,7 +60,7 @@ Latest: **v0.6.0-beta** (2026-11-22)
 ## In this repository
 
 - [`releases/`](releases/): release notes and links to artifacts.
-- [`examples/`](examples/): usage examples.
+- [`examples/`](examples/): the code of the [tutorials](https://nocleye.com/docs/tutorials/), with the sample backends they share in [`examples/apps/`](examples/apps/).
 - [`lab/`](lab/): a local Kubernetes (k3d) lab: the gateway in front of two sample apps, with Prometheus, a Grafana dashboard and Locust traffic scenarios.
 - Utilities for working with the binaries and images will be added here as they are ready.
 

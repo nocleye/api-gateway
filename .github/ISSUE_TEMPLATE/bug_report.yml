@@ -24,7 +24,7 @@ body:
     attributes:
       label: Gateway version
       description: Output of `nocleye --version` or the Docker image tag.
-      placeholder: v0.6.0-beta
+      placeholder: v0.7.0-beta
     validations:
       required: true
 
