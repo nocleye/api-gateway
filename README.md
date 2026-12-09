@@ -36,10 +36,10 @@ Everything is defined once and bound by name, so the same rule can be reused any
 ### Quick start
 
 ```bash
-docker pull nocleye/api-gateway:v0.7.0-beta
+docker pull nocleye/api-gateway:v0.7.1-beta
 # write gateway.yaml, then:
 docker run --rm -v "$PWD/gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro" \
-  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.7.0-beta check
+  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.7.1-beta check
 ```
 
 The [Getting started guide](https://nocleye.com/docs/getting-started/) has a minimal config and the run command.
@@ -50,7 +50,7 @@ With release v0.7.0-beta, every feature we planned for the beta has shipped. Fro
 
 ## Get it
 
-Latest: **v0.7.0-beta** (2026-12-05)
+Latest: **v0.7.1-beta** (2026-12-09)
 
 | | |
 |---|---|
