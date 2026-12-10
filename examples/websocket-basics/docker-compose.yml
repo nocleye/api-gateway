@@ -1,0 +1,29 @@
+services:
+  gateway:
+    image: nocleye/api-gateway:v0.7.1-beta
+    ports:
+      - "8080:8080"
+    environment:
+      GATEWAY_CONFIG_PATH: gateway.yaml
+    volumes:
+      - ./gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro
+      - ./auths/hs256.key:/etc/nocleye-beta/gateway/auths/hs256.key:ro
+    depends_on:
+      - ws-echo
+      - token-service
+
+  # No published port: the only way to reach it is through the gateway.
+  ws-echo:
+    build: ../apps/ws-echo
+
+  # Signs tokens with the same secret the gateway checks them with.
+  token-service:
+    build: ../apps/token-service
+    volumes:
+      - ./auths/hs256.key:/keys/hs256.key:ro
+
+  # The WebSocket client, run on demand: docker compose run --rm client <url> ...
+  client:
+    build: ../apps/ws-echo
+    entrypoint: ["python", "client.py"]
+    profiles: [tools]

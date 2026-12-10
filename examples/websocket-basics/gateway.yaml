@@ -1,0 +1,36 @@
+ApiVersion: v1Beta
+
+AuthMethods:
+  demo-jwt:
+    Mode: Bearer                 # token read from "Authorization: Bearer <token>"
+    SigningMethod: HS256
+    KeyRef: "file:hs256.key"     # /etc/nocleye-beta/gateway/auths/hs256.key
+    IdClaimName: sub
+    RemoveCredentialHeader: true
+
+ServerConfigs:
+  ws-app:
+    URL: "http://ws-echo:8000"   # http://, also for a WebSocket backend
+    WebSocket: {}                # this server only accepts WebSocket handshakes
+  token-service:
+    URL: "http://token-service:8000"
+
+ServerRoutes:
+  # the login service that issues tokens
+  login:
+    TargetServer: token-service
+    MatchOptions:
+      PathPattern: /token
+
+  # anyone can open it
+  public:
+    TargetServer: ws-app
+    MatchOptions:
+      PathPattern: /ws/public
+
+  # a valid token is required to open it, and the tunnel ends when the token expires
+  private:
+    TargetServer: ws-app
+    MatchOptions:
+      PathPattern: /ws/private
+    AuthMethod: demo-jwt
