@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package echo;
+
+service Echo {
+  // one request, one answer
+  rpc Say (SayRequest) returns (SayReply);
+  // one request, a stream of answers: "n" messages, one every "every_ms"
+  rpc Count (CountRequest) returns (stream CountReply);
+}
+
+message SayRequest { string text = 1; }
+message SayReply { string text = 1; }
+
+message CountRequest {
+  int32 n = 1;
+  int32 every_ms = 2;
+}
+message CountReply { int32 i = 1; }

@@ -1,0 +1,37 @@
+ApiVersion: v1Beta
+
+AuthMethods:
+  demo-jwt:
+    Mode: Bearer                 # token read from the "authorization: Bearer <token>" metadata
+    SigningMethod: HS256
+    KeyRef: "file:hs256.key"     # /etc/nocleye-beta/gateway/auths/hs256.key
+    IdClaimName: sub
+    RemoveCredentialHeader: true
+
+ServerConfigs:
+  grpc-app:
+    URL: "http://grpc-echo:50051" # http:// = plaintext HTTP/2 (h2c)
+    GRPC: {}                      # this server only accepts gRPC calls
+  token-service:
+    URL: "http://token-service:8000"
+
+ServerRoutes:
+  # the login service that issues tokens (plain HTTP)
+  login:
+    TargetServer: token-service
+    MatchOptions:
+      PathPattern: /token
+
+  # a gRPC method is a path: /<package>.<Service>/<Method>
+  # anyone can call Say
+  say:
+    TargetServer: grpc-app
+    MatchOptions:
+      PathPattern: /echo.Echo/Say
+
+  # Count needs a valid token, and the stream ends when the token expires
+  count:
+    TargetServer: grpc-app
+    MatchOptions:
+      PathPattern: /echo.Echo/Count
+    AuthMethod: demo-jwt
