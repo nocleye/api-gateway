@@ -1,0 +1,28 @@
+# go-httpbin: /anything/... answers with the request it received.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: httpbin
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: httpbin}
+  template:
+    metadata:
+      labels: {app: httpbin}
+    spec:
+      containers:
+        - name: httpbin
+          image: mccutchen/go-httpbin:2.26.0
+          ports:
+            - {name: http, containerPort: 8080}
+---
+# ClusterIP only: the only way in from outside is through the gateway.
+apiVersion: v1
+kind: Service
+metadata:
+  name: httpbin
+spec:
+  selector: {app: httpbin}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
