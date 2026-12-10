@@ -4,7 +4,7 @@ One echo backend behind the gateway: two routes, longest-match routing, a path r
 
 **Follow the tutorial: [Put an API behind the gateway](https://nocleye.com/docs/tutorials/hello-gateway/)**
 
-Gateway version: `v0.7.0-beta`
+Gateway version: `v0.7.1-beta`
 
 ## Run it
 
