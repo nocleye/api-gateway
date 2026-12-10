@@ -4,7 +4,7 @@ A client ID rule, a global limit and a route limit, how the `Cascade` and `Stric
 
 **Follow the tutorial: [Rate limits: global and route limits](https://nocleye.com/docs/tutorials/rate-limit-basics/)**
 
-Gateway version: `v0.7.0-beta`
+Gateway version: `v0.7.1-beta`
 
 ## Run it
 
