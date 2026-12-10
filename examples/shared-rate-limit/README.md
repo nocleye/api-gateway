@@ -4,7 +4,7 @@ Two gateway instances share one limit in Redis: `State: Database`, the Redis key
 
 **Follow the tutorial: [Share a rate limit across gateways](https://nocleye.com/docs/tutorials/shared-rate-limit/)**
 
-Gateway version: `v0.7.0-beta`
+Gateway version: `v0.7.1-beta`
 
 ## Run it
 
