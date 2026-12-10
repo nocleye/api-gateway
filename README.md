@@ -82,7 +82,7 @@ For anything else, or just to say hi, write to [contact@nocleye.com](mailto:cont
 
 Everything in this repository is under the [MIT license](LICENSE).
 
-The gateway itself is not in this repository: its binaries and Docker image come with their own license. The Nocleye name and logo (`assets/logo.png`) are not covered by the MIT license.
+The gateway itself is not in this repository: its binaries and Docker image come with their own license, published with its third-party notices in [licenses](licenses). The Nocleye name and logo (`assets/logo.png`) are not covered by the MIT license.
 
 
 Made by [Nocleye](https://nocleye.com)
