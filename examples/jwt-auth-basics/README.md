@@ -4,7 +4,7 @@ The gateway checks an `HS256` JWT before the request reaches the backend: the `4
 
 **Follow the tutorial: [Protect a route with a JWT](https://nocleye.com/docs/tutorials/jwt-auth-basics/)**
 
-Gateway version: `v0.7.0-beta`
+Gateway version: `v0.7.1-beta`
 
 ## Run it
 
