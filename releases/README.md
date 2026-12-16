@@ -4,6 +4,8 @@ Release notes and links to the artifacts (binaries, Docker image, SBOMs and sign
 
 | Version | Date | Notes and artifacts |
 |---|---|---|
+| v0.8.0-beta | 2026-12-16 | [v0.8.0-beta.md](v0.8.0-beta.md) |
+| v0.7.1-beta | 2026-12-09 | [v0.7.1-beta.md](v0.7.1-beta.md) |
 | v0.7.0-beta | 2026-12-05 | [v0.7.0-beta.md](v0.7.0-beta.md) |
 | v0.6.0-beta | 2026-11-22 | [v0.6.0-beta.md](v0.6.0-beta.md) |
 | v0.5.0-beta | 2026-11-15 | [v0.5.0-beta.md](v0.5.0-beta.md) |

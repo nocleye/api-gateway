@@ -30,19 +30,20 @@ A self-hosted API gateway that sits in front of your backend services. One YAML 
 - **Browser security and sessions:** CORS answered by the gateway, CSRF protection on by default, and browser sessions issued and checked by the gateway.
 - **Config check:** `nocleye check` validates your config and lists every error and warning before anything runs.
 - **Observability:** JSON access log, Prometheus metrics, health probes, and a support server with a live config API.
+- **Dashboard:** `nocleye gw-dashboard` shows what a gateway runs, edits and tries a new config, and promotes it to live without a restart.
 
 Everything is defined once and bound by name, so the same rule can be reused anywhere in the config. Full details are in the [documentation](https://nocleye.com/docs/).
 
 ### Quick start
 
 ```bash
-docker pull nocleye/api-gateway:v0.7.1-beta
+docker pull nocleye/api-gateway:v0.8.0-beta
 # write gateway.yaml, then:
 docker run --rm -v "$PWD/gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro" \
-  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.7.1-beta check
+  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.8.0-beta check
 ```
 
-The [Getting started guide](https://nocleye.com/docs/getting-started/) has a minimal config and the run command.
+The [Getting started guide](https://nocleye.com/docs/get-started/quickstart/) has a minimal config and the run command.
 
 ## Beta
 
@@ -50,7 +51,7 @@ With release v0.7.0-beta, every feature we planned for the beta has shipped. Fro
 
 ## Get it
 
-Latest: **v0.7.1-beta** (2026-12-09)
+Latest: **v0.8.0-beta** (2026-12-16)
 
 | | |
 |---|---|
