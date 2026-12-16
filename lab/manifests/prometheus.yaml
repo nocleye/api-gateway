@@ -24,6 +24,32 @@ subjects:
   - kind: ServiceAccount
     name: prometheus
 ---
+# node discovery and the kubelet's /metrics/cadvisor (container CPU/memory)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: nocleye-obs-prometheus-kubelet
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [list, watch]
+  - apiGroups: [""]
+    resources: [nodes/metrics]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: nocleye-obs-prometheus-kubelet
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: nocleye-obs-prometheus-kubelet
+subjects:
+  - kind: ServiceAccount
+    name: prometheus
+    namespace: nocleye-obs
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:

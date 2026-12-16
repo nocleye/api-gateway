@@ -9,7 +9,7 @@ set -euo pipefail
 LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLUSTER="${CLUSTER:-nocleye-obs}"
 NS=nocleye-obs
-GW_IMAGE="${GW_IMAGE:-nocleye/api-gateway:v0.6.0-beta}"
+GW_IMAGE="${GW_IMAGE:-nocleye/api-gateway:v0.8.0-beta}"
 CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.21.3}"
 
 for bin in docker k3d kubectl openssl; do
@@ -20,12 +20,14 @@ if k3d cluster list "$CLUSTER" >/dev/null 2>&1; then
   echo "cluster $CLUSTER already exists, re-applying"
   k3d cluster start "$CLUSTER" >/dev/null
 else
-  # host port -> NodePort: gateway 8501, support 8581, Prometheus 9590, Grafana 3500
+  # host port -> NodePort: gateway 8501, support 8581, dashboard 8582,
+  # Prometheus 9590, Grafana 3500
   k3d cluster create "$CLUSTER" \
     --agents 1 \
     --k3s-arg "--disable=traefik@server:*" \
     -p "8501:30501@server:0" \
     -p "8581:30581@server:0" \
+    -p "8582:30582@server:0" \
     -p "9590:30590@server:0" \
     -p "3500:30500@server:0" \
     --wait
@@ -61,7 +63,7 @@ for i in 1 2 3 4 5 6; do
 done
 
 "${KC[@]}" -n "$NS" wait certificate/podinfo --for=condition=Ready --timeout=120s
-for d in httpbin podinfo gateway prometheus grafana; do
+for d in httpbin podinfo gateway dashboard prometheus grafana; do
   "${KC[@]}" -n "$NS" rollout status "deployment/$d" --timeout=180s
 done
 
@@ -70,6 +72,7 @@ cat <<INFO
 Lab is up (cluster $CLUSTER, namespace $NS, image $GW_IMAGE)
   gateway     http://localhost:8501   (e.g. curl localhost:8501/a/open/status/200)
   support     http://localhost:8581   (/metrics, /healthz, /readyz, token lab-token)
+  dashboard   http://localhost:8582   (nocleye gw-dashboard, own Deployment -> gateway:8081)
   prometheus  http://localhost:9590
   grafana     http://localhost:3500   (anonymous admin, "Gateway k8s Observability Lab")
 

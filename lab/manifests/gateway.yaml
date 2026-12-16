@@ -17,7 +17,7 @@ spec:
         runAsGroup: 65532
       containers:
         - name: gateway
-          image: nocleye/api-gateway:v0.6.0-beta # overridden by up.sh (GW_IMAGE)
+          image: nocleye/api-gateway:v0.8.0-beta # overridden by up.sh (GW_IMAGE)
           args:
             - gateway
             - --gConfigPath=gateway.yaml
@@ -30,7 +30,8 @@ spec:
             - --sPrometheusMetrics=core
             - --gAccessLogSinks=stdout
             - --gLogFormat=json
-            - --gTrustedProxies=0.0.0.0/0 # lab only: the Locust AuthUser spoofs X-Forwarded-For
+            # lab only: Locust pods set X-Forwarded-For to play many clients
+            - --gTrustedProxies=10.42.0.0/16
           ports:
             - {name: http, containerPort: 8080}
             - {name: support, containerPort: 8081}

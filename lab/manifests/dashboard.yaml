@@ -1,0 +1,46 @@
+# nocleye gw-dashboard, talking to the gateway's support server (gateway:8081).
+# With several gateway replicas, point it at one pod instead of the Service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: dashboard}
+  template:
+    metadata:
+      labels: {app: dashboard}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+      containers:
+        - name: dashboard
+          image: nocleye/api-gateway:v0.8.0-beta # overridden by up.sh (GW_IMAGE)
+          args:
+            - gw-dashboard
+            - --dHost=0.0.0.0
+            - --dPort=8082
+            - --sHost=gateway
+            - --sPort=8081
+            - --sToken=lab-token
+          ports:
+            - {name: http, containerPort: 8082}
+          readinessProbe:
+            httpGet: {path: /api/v1/status, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+---
+# No login of its own: lab only.
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashboard
+spec:
+  type: NodePort
+  selector: {app: dashboard}
+  ports:
+    - {name: http, port: 8082, targetPort: http, nodePort: 30582}
