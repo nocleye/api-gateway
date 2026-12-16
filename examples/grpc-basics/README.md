@@ -4,7 +4,7 @@ A public and a JWT-protected gRPC method, gRPC statuses answered by the gateway,
 
 **Follow the tutorial: [Put a gRPC service behind the gateway](https://nocleye.com/docs/tutorials/grpc-basics/)**
 
-Gateway version: `v0.7.1-beta`
+Gateway version: `v0.8.0-beta`
 
 ## Run it
 
