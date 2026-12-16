@@ -4,7 +4,7 @@ A public and a JWT-protected WebSocket route, the `426` and `401` at the handsha
 
 **Follow the tutorial: [Put a WebSocket behind the gateway](https://nocleye.com/docs/tutorials/websocket-basics/)**
 
-Gateway version: `v0.7.1-beta`
+Gateway version: `v0.8.0-beta`
 
 ## Run it
 
