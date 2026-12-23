@@ -1,4 +1,4 @@
-ApiVersion: v1Beta
+ApiVersion: v1
 
 # where the counters live
 ExternalDependencies:
