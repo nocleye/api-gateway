@@ -1,13 +1,13 @@
 services:
   gateway:
-    image: nocleye/api-gateway:v0.8.0-beta
+    image: nocleye/api-gateway:v0.9.0-beta
     ports:
       - "8080:8080"
     environment:
       GATEWAY_CONFIG_PATH: gateway.yaml
     volumes:
-      - ./gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro
-      - ./auths/hs256.key:/etc/nocleye-beta/gateway/auths/hs256.key:ro
+      - ./gateway.yaml:/etc/nocleye/gateway/gateway.yaml:ro
+      - ./auths/hs256.key:/etc/nocleye/gateway/auths/hs256.key:ro
     depends_on:
       - grpc-echo
       - token-service
