@@ -1,4 +1,4 @@
-ApiVersion: v1Beta
+ApiVersion: v1
 
 Rules:
   # who is counted: here the caller's IP

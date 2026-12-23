@@ -1,12 +1,12 @@
 services:
   gateway:
-    image: nocleye/api-gateway:v0.8.0-beta
+    image: nocleye/api-gateway:v0.9.0-beta
     ports:
       - "8080:8080"
     environment:
       GATEWAY_CONFIG_PATH: gateway.yaml
     volumes:
-      - ./gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro
+      - ./gateway.yaml:/etc/nocleye/gateway/gateway.yaml:ro
     depends_on:
       - app
 
