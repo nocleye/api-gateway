@@ -1,10 +1,10 @@
-ApiVersion: v1Beta
+ApiVersion: v1
 
 AuthMethods:
   demo-jwt:
     Mode: Bearer                 # token read from "Authorization: Bearer <token>"
     SigningMethod: HS256
-    KeyRef: "file:hs256.key"     # /etc/nocleye-beta/gateway/auths/hs256.key
+    KeyRef: "file:hs256.key"     # /etc/nocleye/gateway/auths/hs256.key
     IdClaimName: sub
     RemoveCredentialHeader: true
 
