@@ -9,7 +9,7 @@ set -euo pipefail
 LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLUSTER="${CLUSTER:-nocleye-obs}"
 NS=nocleye-obs
-GW_IMAGE="${GW_IMAGE:-nocleye/api-gateway:v0.8.0-beta}"
+GW_IMAGE="${GW_IMAGE:-nocleye/api-gateway:v0.9.0-beta}"
 CERT_MANAGER_VERSION="${CERT_MANAGER_VERSION:-v1.21.3}"
 
 for bin in docker k3d kubectl openssl; do

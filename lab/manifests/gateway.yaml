@@ -17,12 +17,12 @@ spec:
         runAsGroup: 65532
       containers:
         - name: gateway
-          image: nocleye/api-gateway:v0.8.0-beta # overridden by up.sh (GW_IMAGE)
+          image: nocleye/api-gateway:v0.9.0-beta # overridden by up.sh (GW_IMAGE)
           args:
             - gateway
             - --gConfigPath=gateway.yaml
             - --gHost=0.0.0.0
-            - --gPort=8080
+            - --gPorts=8080
             - --sHost=0.0.0.0
             - --sPort=8081
             - --sToken=lab-token
@@ -41,11 +41,11 @@ spec:
           livenessProbe:
             httpGet: {path: /healthz, port: support}
           volumeMounts:
-            - {name: gateway-files, mountPath: /etc/nocleye-beta/gateway, readOnly: true}
+            - {name: gateway-files, mountPath: /etc/nocleye/gateway, readOnly: true}
           resources:
             requests: {cpu: 50m, memory: 64Mi}
       volumes:
-        # The gateway only reads files from /etc/nocleye-beta/gateway/:
+        # The gateway only reads files from /etc/nocleye/gateway/:
         # gateway.yaml at the root, JWT keys in auths/, CA certs in certs/.
         - name: gateway-files
           projected:

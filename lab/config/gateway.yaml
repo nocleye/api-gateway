@@ -1,8 +1,8 @@
 # k8s observability lab config. Loaded directly via --gConfigPath (no
-# dashboard/control plane); mounted into /etc/nocleye-beta/gateway/ by the
+# dashboard/control plane); mounted into /etc/nocleye/gateway/ by the
 # gateway Deployment (ConfigMap gateway-config + Secrets gw-jwt, podinfo-tls).
 # Upstreams: svc-a = go-httpbin (plain HTTP), svc-b = podinfo (TLS).
-ApiVersion: v1Beta
+ApiVersion: v1
 
 AuthMethods:
   secure-hs256-bearer:
