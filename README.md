@@ -23,6 +23,7 @@ This repository is where we share what we ship: release notes, links to artifact
 A self-hosted API gateway that sits in front of your backend services. One YAML file describes which service gets which request, who the caller is, how much they can call, and which headers get through.
 
 - **Servers and routes:** map public paths to backends, rewrite paths, reach HTTPS backends with your own CA. Proxies gRPC and WebSocket next to REST.
+- **Load balancing:** spread a server's traffic over the addresses of a DNS name or a fixed list, and skip endpoints that keep failing.
 - **Header rules:** choose what is forwarded, removed or added.
 - **Client identification:** identify callers by IP, bearer token, API key, custom header, custom query string or cookie.
 - **Usage control:** rate limits per global, server or route scope, stackable, with burst control and an optional Redis-compatible shared store.
@@ -37,21 +38,23 @@ Everything is defined once and bound by name, so the same rule can be reused any
 ### Quick start
 
 ```bash
-docker pull nocleye/api-gateway:v0.8.0-beta
+docker pull nocleye/api-gateway:v0.9.0-beta
 # write gateway.yaml, then:
-docker run --rm -v "$PWD/gateway.yaml:/etc/nocleye-beta/gateway/gateway.yaml:ro" \
-  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.8.0-beta check
+docker run --rm -v "$PWD/gateway.yaml:/etc/nocleye/gateway/gateway.yaml:ro" \
+  -e GATEWAY_CONFIG_PATH=gateway.yaml nocleye/api-gateway:v0.9.0-beta check
 ```
 
 The [Getting started guide](https://nocleye.com/docs/get-started/quickstart/) has a minimal config and the run command.
 
 ## Beta
 
-With release v0.7.0-beta, every feature we planned for the beta has shipped. From here until the stable release, we focus on review and bug fixes.
+**v0.9.0-beta is the last beta, and no more breaking changes are planned.** The config format is now `ApiVersion: v1`. Next come fixes, security and quality work, then the stable **1.0.0**.
+
+Coming from an older version? The [release notes](releases/v0.9.0-beta.md) list what to change.
 
 ## Get it
 
-Latest: **v0.8.0-beta** (2026-12-16)
+Latest: **v0.9.0-beta** (2026-12-23)
 
 | | |
 |---|---|
